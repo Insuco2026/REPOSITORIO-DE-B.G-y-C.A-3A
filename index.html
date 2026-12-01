@@ -1,0 +1,1886 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración de usuarios, grupos y permisos ACL — Manual Técnico Grupo 7</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8949ed6f254b68ee===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002113',
+        'secondary': '#ADC6FF',
+        'on-secondary': '#002E6A',
+        'secondary-container': '#0566D9',
+        'on-secondary-container': '#E6ECFF',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#081425',
+        'on-background': '#D8E3FB',
+        'surface': '#081425',
+        'surface-dim': '#081425',
+        'surface-bright': '#2F3A4C',
+        'surface-container-lowest': '#040E1F',
+        'surface-container-low': '#111C2D',
+        'surface-container': '#152031',
+        'surface-container-high': '#1F2A3C',
+        'surface-container-highest': '#2A3548',
+        'on-surface': '#D8E3FB',
+        'surface-variant': '#3C4A42',
+        'on-surface-variant': '#BBCABF',
+        'outline': '#86948A',
+        'outline-variant': '#3C4A42',
+        'inverse-surface': '#D8E3FB',
+        'inverse-on-surface': '#263143',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'code-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'code-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@700;800&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    section[id] {
+      scroll-margin-top: 80px;
+    }
+    @media print {
+      header, #back-to-top, #reading-progress-wrap {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <!-- Barra de progreso de lectura fija arriba -->
+  <div id="reading-progress-wrap" class="fixed top-0 left-0 right-0 h-1 bg-surface-container-lowest z-[60]">
+    <div id="reading-progress" class="h-full bg-primary w-0 transition-transform duration-state-change"></div>
+  </div>
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- MENÚ DE NAVEGACIÓN FIJO ARRIBA -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#inicio" class="flex items-center gap-gutter-sm shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="w-9 h-9 rounded-DEFAULT bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-none" data-design-text-token="title-md">Grupo 7</span>
+            <span class="font-code text-code-sm text-primary leading-none mt-1" data-design-text-token="code-sm">SO · ACL</span>
+          </div>
+        </a>
+
+        <!-- Navegación Escritorio (14 enlaces) -->
+        <nav aria-label="Navegación principal" class="hidden xl:flex items-center gap-0.5 flex-wrap justify-end">
+          <a href="#inicio" class="px-2 py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-state-change">Inicio</a>
+          <a href="#introduccion" class="px-2 py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-state-change">Introducción</a>
+          <a href="#objetivos" class="px-2 py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-state-change">Objetivos</a>
+          <a href="#fundamentos" class="px-2 py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-state-change">Fundamentos</a>
+          <a href="#herramientas" class="px-2 py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-state-change">Herramientas</a>
+          <a href="#tutorial-linux" class="px-2 py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-state-change">Tutorial Linux</a>
+          <a href="#tutorial-windows" class="px-2 py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-state-change">Tutorial Windows</a>
+          <a href="#laboratorio" class="px-2 py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-state-change">Laboratorio</a>
+          <a href="#evidencias" class="px-2 py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-state-change">Evidencias</a>
+          <a href="#diagnostico" class="px-2 py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-state-change">Diagnóstico</a>
+          <a href="#evaluacion" class="px-2 py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-state-change">Evaluación</a>
+          <a href="#bibliografia" class="px-2 py-1 rounded-sm font-label text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-state-change">Bibliografía</a>
+        </nav>
+
+        <!-- Botón Menú Hamburguesa (Móvil y Tablet) -->
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-menu-drawer" class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-surface-container text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Panel Menú Móvil -->
+      <div id="mobile-menu-drawer" class="hidden xl:hidden border-t border-outline-variant bg-surface-container-low">
+        <nav aria-label="Navegación móvil" class="max-w-7xl mx-auto px-gutter-md py-gutter-md grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
+          <a href="#inicio" class="mobile-nav-link px-3 py-2 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-high hover:text-primary">Inicio</a>
+          <a href="#introduccion" class="mobile-nav-link px-3 py-2 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-high hover:text-primary">Introducción</a>
+          <a href="#objetivos" class="mobile-nav-link px-3 py-2 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-high hover:text-primary">Objetivos</a>
+          <a href="#fundamentos" class="mobile-nav-link px-3 py-2 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-high hover:text-primary">Fundamentos</a>
+          <a href="#herramientas" class="mobile-nav-link px-3 py-2 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-high hover:text-primary">Herramientas</a>
+          <a href="#tutorial-linux" class="mobile-nav-link px-3 py-2 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-high hover:text-primary">Tutorial Linux</a>
+          <a href="#tutorial-windows" class="mobile-nav-link px-3 py-2 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-high hover:text-primary">Tutorial Windows</a>
+          <a href="#laboratorio" class="mobile-nav-link px-3 py-2 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-high hover:text-primary">Laboratorio</a>
+          <a href="#evidencias" class="mobile-nav-link px-3 py-2 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-high hover:text-primary">Evidencias</a>
+          <a href="#diagnostico" class="mobile-nav-link px-3 py-2 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-high hover:text-primary">Diagnóstico</a>
+          <a href="#evaluacion" class="mobile-nav-link px-3 py-2 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-high hover:text-primary">Evaluación</a>
+          <a href="#bibliografia" class="mobile-nav-link px-3 py-2 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-high hover:text-primary">Bibliografía</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. INICIO (HERO) -->
+      <section id="inicio" class="border-b border-outline-variant bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant w-fit">
+              <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">terminal</span>
+              <span class="font-code text-code-sm text-secondary" data-design-text-token="code-sm">Manual técnico educativo · Sistemas Operativos · Grupo 7</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Administración de usuarios, grupos y permisos ACL
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Guía práctica para estudiantes de 3° Medio de Programación (Formación Técnico Profesional). Domina el control de acceso en entornos Linux y Windows mediante consola y listas ACL.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant font-code text-code-sm text-primary">OA 2 / AE 2 · Criterio 2.1</span>
+              <span class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant font-code text-code-sm text-secondary">Sitio unificado · Grupo 7</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#introduccion" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                <span data-design-text-token="label-lg">Comenzar</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Terminal interactiva de muestra (drwxr-x---+ sin espacio antes del +) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden">
+              <div class="px-gutter-md py-3 bg-surface-container border-b border-outline-variant flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">folder_shared</span>
+                  <span class="font-code text-code-sm text-on-surface-variant" data-design-text-token="code-sm">bash — /srv/proyectos/web</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-code text-code-sm" data-design-text-token="code-sm">ACL activa (+)</span>
+              </div>
+              <div class="p-gutter-lg font-code text-code-sm leading-relaxed space-y-2 overflow-x-auto">
+                <p class="text-on-surface-variant"><span class="text-primary">admin@srv-tp:~$</span> ls -ld /srv/proyectos/web</p>
+                <p class="text-on-surface">drwxr-x---<span class="text-primary font-semibold">+</span> 2 root dev_tp 4096 nov 25 10:15 web</p>
+                <p class="text-on-surface-variant pt-2"><span class="text-primary">admin@srv-tp:~$</span> getfacl /srv/proyectos/web</p>
+                <p class="text-secondary"># file: srv/proyectos/web</p>
+                <p class="text-secondary"># owner: root</p>
+                <p class="text-secondary"># group: dev_tp</p>
+                <p class="text-on-surface">user::rwx</p>
+                <p class="text-primary">user:carla:r-x</p>
+                <p class="text-on-surface">group::r-x</p>
+                <p class="text-on-surface">mask::r-x</p>
+                <p class="text-on-surface-variant">other::---</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INTRODUCCIÓN -->
+      <section id="introduccion" class="border-b border-outline-variant bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+              <span class="font-code text-code-sm text-primary uppercase tracking-wider" data-design-text-token="code-sm">01 · Contexto técnico</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                Introducción a la administración de acceso
+              </h2>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                Administrar usuarios, grupos y permisos consiste en definir quién puede ingresar a un sistema operativo y qué operaciones (leer, escribir o ejecutar) puede realizar sobre cada archivo o carpeta. Para un técnico en programación e infraestructura, dominar estas reglas evita fugas de datos y fallos en producción.
+              </p>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_RHUHWcITaCgG-5rCa5SiWiAaT9mAcEiMuM6THz4iYldUwlLbsnfnducJxq0NBhYauo6HT6XGFkmmvijxSHEepyj4b5Kptb04qSh3W7uoUFfgvkDVCr1OQsHMiBb7-3s_Fvjg4rhiAeooO3205GouQw-IXTldVbNL9eWXHW2lHFukm1RKXxIl-ZNVwbbmGPrGocIZX8UCy3i0ghXO_KWsEPfjdwYWUq8cL9dywWBEkZKwUXNscrE8TA" alt="Esquema de acceso multiusuario a carpetas compartidas protegidas con candados de permisos" class="w-full aspect-video object-cover" data-stitch-original-src="829bb5642e49f41e===../../images/intro_acceso_v2.jpg">
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant">
+              <div class="w-11 h-11 rounded-DEFAULT bg-surface-container-high flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Control de acceso</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Aplica el principio de mínimo privilegio: cada cuenta y proceso recibe solo los permisos estrictamente necesarios para cumplir su tarea.
+              </p>
+            </article>
+
+            <article class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant">
+              <div class="w-11 h-11 rounded-DEFAULT bg-surface-container-high flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Seguridad del sistema</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Protege archivos de configuración, bases de datos y código fuente frente a borrados accidentales, errores de scripts o accesos no autorizados.
+              </p>
+            </article>
+
+            <article class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant">
+              <div class="w-11 h-11 rounded-DEFAULT bg-surface-container-high flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dns</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Trabajo multiusuario en servidores</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Permite que equipos de desarrollo, QA y auditoría compartan un mismo servidor ordenadamente, separando carpetas por grupo y rol.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. OBJETIVOS -->
+      <section id="objetivos" class="border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-sm">
+            <span class="font-code text-code-sm text-secondary uppercase tracking-wider" data-design-text-token="code-sm">02 · Metas de aprendizaje</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              ¿Qué aprenderás en este manual?
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-DEFAULT bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Crear usuarios y grupos</h3>
+                  <p class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">Identidades locales</p>
+                </div>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Registrar cuentas, definir contraseñas seguras y organizar colaboradores en grupos en Linux y Windows.
+                </p>
+              </div>
+            </article>
+
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-DEFAULT bg-surface-container-high flex items-center justify-center text-secondary shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Asignar permisos</h3>
+                  <p class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">Simbólico y octal</p>
+                </div>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Configurar lectura, escritura y ejecución (rwx) con chmod y asignar propietarios con chown.
+                </p>
+              </div>
+            </article>
+
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-DEFAULT bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Usar ACL</h3>
+                  <p class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">Permisos granulares</p>
+                </div>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Aplicar reglas específicas por usuario o grupo con setfacl y icacls cuando ugo no es suficiente.
+                </p>
+              </div>
+            </article>
+
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-DEFAULT bg-surface-container-high flex items-center justify-center text-secondary shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">folder_open</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Comprobar accesos</h3>
+                  <p class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">Auditoría en carpetas</p>
+                </div>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Validar niveles reales de lectura, escritura y entrada a directorios usando getfacl y pruebas por usuario.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FUNDAMENTOS TÉCNICOS -->
+      <section id="fundamentos" class="border-b border-outline-variant bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-sm">
+            <span class="font-code text-code-sm text-primary uppercase tracking-wider" data-design-text-token="code-sm">03 · Base teórica</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Fundamentos técnicos
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Explora los tres pilares de administración de identidades y permisos en sistemas operativos modernos.
+            </p>
+          </div>
+
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-lg">
+            <div role="tablist" aria-label="Fundamentos técnicos" class="flex flex-wrap gap-gutter-sm p-1.5 rounded-md bg-surface-container-lowest border border-outline-variant w-fit">
+              <button role="tab" id="tab-identidades" aria-selected="true" aria-controls="panel-identidades" tabindex="0" class="fund-tab inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-DEFAULT bg-surface-container-high text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+                <span data-design-text-token="label-lg">Usuarios, grupos y privilegios</span>
+              </button>
+              <button role="tab" id="tab-ntfs" aria-selected="false" aria-controls="panel-ntfs" tabindex="-1" class="fund-tab inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+                <span data-design-text-token="label-lg">Permisos NTFS (Windows)</span>
+              </button>
+              <button role="tab" id="tab-linux" aria-selected="false" aria-controls="panel-linux" tabindex="-1" class="fund-tab inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-DEFAULT text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">terminal</span>
+                <span data-design-text-token="label-lg">Permisos Linux y ACL</span>
+              </button>
+            </div>
+
+            <!-- Panel 1 -->
+            <div role="tabpanel" id="panel-identidades" aria-labelledby="tab-identidades" tabindex="0" class="fund-panel p-gutter-lg rounded-lg bg-surface-container border border-outline-variant grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Conceptos clave de identidad</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Un <strong class="text-on-surface">usuario</strong> representa una cuenta individual identificada por un UID (Linux) o SID (Windows). Un <strong class="text-on-surface">grupo</strong> agrupa múltiples usuarios para asignarles permisos en conjunto sin repetir reglas por persona.
+                </p>
+                <ul class="space-y-2 font-body text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">check_circle</span>
+                    <span><strong class="text-on-surface">Grupo primario:</strong> se asigna al crear archivos nuevos por defecto.</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">check_circle</span>
+                    <span><strong class="text-on-surface">Grupos secundarios:</strong> otorgan acceso adicional a carpetas o servicios compartidos.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="p-gutter-md rounded-DEFAULT bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm text-secondary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+                    <span class="font-title text-title-md" data-design-text-token="title-md">Usuario estándar</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                    Solo puede modificar su carpeta personal y recursos donde tenga permiso explícito. No instala software global ni altera archivos de sistema.
+                  </p>
+                </div>
+                <div class="p-gutter-md rounded-DEFAULT bg-surface-container-low border border-primary flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm text-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield_person</span>
+                    <span class="font-title text-title-md" data-design-text-token="title-md">Administrador (root / sudo)</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                    Control total del sistema: crea cuentas, cambia propietarios, edita políticas de seguridad y gestiona servicios del servidor.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2 -->
+            <div role="tabpanel" id="panel-ntfs" aria-labelledby="tab-ntfs" tabindex="0" hidden class="fund-panel p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Permisos básicos en NTFS (Windows)</h3>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                El sistema de archivos NTFS utiliza Listas de Control de Acceso nativas con herencia automática desde la carpeta padre. Sus cinco niveles básicos son:
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+                <div class="p-gutter-md rounded-DEFAULT bg-surface-container-low border border-outline-variant">
+                  <span class="font-code text-code-sm text-secondary">R · Read</span>
+                  <h4 class="font-title text-title-md text-on-surface mt-1">Lectura</h4>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1">Ver contenido de archivos, propiedades y listar carpetas.</p>
+                </div>
+                <div class="p-gutter-md rounded-DEFAULT bg-surface-container-low border border-outline-variant">
+                  <span class="font-code text-code-sm text-secondary">W · Write</span>
+                  <h4 class="font-title text-title-md text-on-surface mt-1">Escritura</h4>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1">Crear archivos o subcarpetas nuevas y sobreescribir datos.</p>
+                </div>
+                <div class="p-gutter-md rounded-DEFAULT bg-surface-container-low border border-outline-variant">
+                  <span class="font-code text-code-sm text-secondary">RX · Read &amp; Exec</span>
+                  <h4 class="font-title text-title-md text-on-surface mt-1">Lectura y ejecución</h4>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1">Leer archivos, recorrer directorios y ejecutar programas.</p>
+                </div>
+                <div class="p-gutter-md rounded-DEFAULT bg-surface-container-low border border-outline-variant">
+                  <span class="font-code text-code-sm text-primary">M · Modify</span>
+                  <h4 class="font-title text-title-md text-on-surface mt-1">Modificar</h4>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1">Incluye lectura, escritura, ejecución y eliminación de archivos.</p>
+                </div>
+                <div class="p-gutter-md rounded-DEFAULT bg-surface-container-low border border-primary">
+                  <span class="font-code text-code-sm text-primary">F · Full Control</span>
+                  <h4 class="font-title text-title-md text-on-surface mt-1">Control total</h4>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1">Todos los permisos más cambiar permisos y tomar propiedad.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3 -->
+            <div role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" tabindex="0" hidden class="fund-panel p-gutter-lg rounded-lg bg-surface-container border border-outline-variant grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Permisos POSIX (rwx) y notación octal</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Linux evalúa tres alcances: <strong class="text-on-surface">Propietario (u)</strong>, <strong class="text-on-surface">Grupo (g)</strong> y <strong class="text-on-surface">Otros (o)</strong>. Cada permiso tiene un valor binario: lectura <code class="font-code text-primary">r=4</code>, escritura <code class="font-code text-primary">w=2</code>, ejecución <code class="font-code text-primary">x=1</code>.
+                </p>
+                <div class="grid grid-cols-3 gap-gutter-sm">
+                  <div class="p-3 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant text-center">
+                    <span class="font-code text-title-lg text-primary block">755</span>
+                    <span class="font-code text-code-sm text-on-surface-variant">rwxr-xr-x</span>
+                  </div>
+                  <div class="p-3 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant text-center">
+                    <span class="font-code text-title-lg text-secondary block">750</span>
+                    <span class="font-code text-code-sm text-on-surface-variant">rwxr-x---</span>
+                  </div>
+                  <div class="p-3 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant text-center">
+                    <span class="font-code text-title-lg text-on-surface block">640</span>
+                    <span class="font-code text-code-sm text-on-surface-variant">rw-r-----</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-md">
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">¿Qué son las ACL y cuándo usarlas?</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Las <strong class="text-on-surface">Listas de Control de Acceso (ACL)</strong> extienden los permisos básicos de Linux. Cuando necesitas dar acceso de solo lectura a un usuario específico (p. ej. <code class="font-code text-secondary">carla</code>) o a un segundo grupo sin cambiar el propietario ni abrir el permiso a &#34;otros&#34;, las ACL resuelven el caso con precisión.
+                </p>
+                <div class="p-gutter-md rounded-DEFAULT bg-surface-container-lowest border border-outline-variant font-code text-code-sm text-on-surface overflow-x-auto">
+                  <span class="text-on-surface-variant"># Ejemplo simbólico vs ACL:</span><br>
+                  chmod u=rwx,g=rx,o= carpeta/<br>
+                  <span class="text-primary">setfacl -m u:carla:rx carpeta/</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Diagrama rwx -->
+          <div class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Diagrama de anatomía de permisos en Linux (<code class="font-code text-primary">ls -l</code>)</h3>
+              <span class="font-code text-code-sm text-secondary">Ejemplo: drwxr-x---+</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+              <div class="p-gutter-md rounded-DEFAULT bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+                <span class="font-code text-headline-md text-on-surface-variant">d</span>
+                <span class="font-label text-label-md text-on-surface">Tipo de recurso</span>
+                <span class="font-body text-body-sm text-on-surface-variant"><code class="font-code">d</code> directorio, <code class="font-code">-</code> archivo regular.</span>
+              </div>
+              <div class="p-gutter-md rounded-DEFAULT bg-surface-container-lowest border border-primary flex flex-col gap-1">
+                <span class="font-code text-headline-md text-primary">rwx</span>
+                <span class="font-label text-label-md text-primary">Propietario (u) · 7</span>
+                <span class="font-body text-body-sm text-on-surface-variant">4 + 2 + 1 = lectura, escritura y acceso.</span>
+              </div>
+              <div class="p-gutter-md rounded-DEFAULT bg-surface-container-lowest border border-secondary flex flex-col gap-1">
+                <span class="font-code text-headline-md text-secondary">r-x</span>
+                <span class="font-label text-label-md text-secondary">Grupo (g) · 5</span>
+                <span class="font-body text-body-sm text-on-surface-variant">4 + 0 + 1 = listar y entrar al directorio.</span>
+              </div>
+              <div class="p-gutter-md rounded-DEFAULT bg-surface-container-lowest border border-outline-variant flex flex-col gap-1">
+                <span class="font-code text-headline-md text-outline">---</span>
+                <span class="font-label text-label-md text-on-surface">Otros (o) · 0</span>
+                <span class="font-body text-body-sm text-on-surface-variant">0 + 0 + 0 = sin acceso para el resto.</span>
+              </div>
+              <div class="p-gutter-md rounded-DEFAULT bg-surface-container-lowest border border-primary flex flex-col gap-1">
+                <span class="font-code text-headline-md text-primary">+</span>
+                <span class="font-label text-label-md text-primary">Indicador ACL</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Señala reglas extendidas (<code class="font-code">getfacl</code>).</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabla comparativa NTFS vs Linux -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Tabla comparativa: NTFS (Windows) vs. Linux (POSIX + ACL)</h3>
+            <div data-component-id="table-comparativa" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-lg border border-outline-variant bg-surface-container">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-high border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-secondary uppercase tracking-wider">Criterio</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-secondary uppercase tracking-wider">Windows (NTFS)</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-primary uppercase tracking-wider">Linux (POSIX / ACL)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3 font-title text-title-md text-on-surface">Modelo base</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">ACL nativa desde el diseño del sistema de archivos</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Propietario / Grupo / Otros (rwx) + ACL opcionales</td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3 font-title text-title-md text-on-surface">Niveles de permiso</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Lectura, Escritura, Lectura y ejecución, Modificar, Control total</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Lectura (r=4), Escritura (w=2), Ejecución (x=1)</td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3 font-title text-title-md text-on-surface">Herencia en carpetas</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Activada por defecto desde la carpeta superior</td>
+                    <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Requiere ACL por defecto (<code class="font-code text-primary">setfacl -d</code>)</td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3 font-title text-title-md text-on-surface">Herramienta CLI</td>
+                    <td class="px-gutter-md py-3 font-code text-code-md text-secondary">icacls / net user / net localgroup</td>
+                    <td class="px-gutter-md py-3 font-code text-code-md text-primary">chmod / chown / setfacl / getfacl</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HERRAMIENTAS -->
+      <section id="herramientas" class="border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-sm">
+            <span class="font-code text-code-sm text-secondary uppercase tracking-wider" data-design-text-token="code-sm">04 · Referencia rápida</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Herramientas y comandos esenciales
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Comandos de consola más utilizados para gestionar cuentas locales, grupos y permisos en Linux y Windows.
+            </p>
+          </div>
+
+          <div data-component-id="table-herramientas" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-lg border border-outline-variant bg-surface-container">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-high border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-secondary uppercase tracking-wider">Comando</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-secondary uppercase tracking-wider">Sistema</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-secondary uppercase tracking-wider">Función</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-secondary uppercase tracking-wider">Ejemplo</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-code text-code-md text-primary whitespace-nowrap">useradd</td>
+                  <td class="px-gutter-md py-3"><span class="px-2 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary">Linux</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Crea una cuenta de usuario local</td>
+                  <td class="px-gutter-md py-3 font-code text-code-sm text-on-surface whitespace-nowrap">sudo useradd -m -s /bin/bash ana</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-code text-code-md text-primary whitespace-nowrap">groupadd</td>
+                  <td class="px-gutter-md py-3"><span class="px-2 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary">Linux</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Crea un nuevo grupo en el sistema</td>
+                  <td class="px-gutter-md py-3 font-code text-code-sm text-on-surface whitespace-nowrap">sudo groupadd desarrollo</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-code text-code-md text-primary whitespace-nowrap">usermod -aG</td>
+                  <td class="px-gutter-md py-3"><span class="px-2 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary">Linux</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Agrega un usuario a un grupo secundario sin quitar los actuales</td>
+                  <td class="px-gutter-md py-3 font-code text-code-sm text-on-surface whitespace-nowrap">sudo usermod -aG desarrollo ana</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-code text-code-md text-primary whitespace-nowrap">passwd</td>
+                  <td class="px-gutter-md py-3"><span class="px-2 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary">Linux</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Define o cambia la contraseña de un usuario</td>
+                  <td class="px-gutter-md py-3 font-code text-code-sm text-on-surface whitespace-nowrap">sudo passwd ana</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-code text-code-md text-primary whitespace-nowrap">id</td>
+                  <td class="px-gutter-md py-3"><span class="px-2 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary">Linux</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Muestra UID, GID y grupos a los que pertenece un usuario</td>
+                  <td class="px-gutter-md py-3 font-code text-code-sm text-on-surface whitespace-nowrap">id ana</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-code text-code-md text-primary whitespace-nowrap">chmod</td>
+                  <td class="px-gutter-md py-3"><span class="px-2 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary">Linux</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Modifica permisos básicos (rwx) en modo octal o simbólico</td>
+                  <td class="px-gutter-md py-3 font-code text-code-sm text-on-surface whitespace-nowrap">sudo chmod 750 /srv/lab/codigo</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-code text-code-md text-primary whitespace-nowrap">chown</td>
+                  <td class="px-gutter-md py-3"><span class="px-2 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary">Linux</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Cambia el usuario propietario y/o grupo de un recurso</td>
+                  <td class="px-gutter-md py-3 font-code text-code-sm text-on-surface whitespace-nowrap">sudo chown root:desarrollo /srv/lab/codigo</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-code text-code-md text-primary whitespace-nowrap">getfacl</td>
+                  <td class="px-gutter-md py-3"><span class="px-2 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary">Linux</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Lista las reglas ACL activas de un archivo o carpeta</td>
+                  <td class="px-gutter-md py-3 font-code text-code-sm text-on-surface whitespace-nowrap">getfacl /srv/lab/codigo</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-code text-code-md text-primary whitespace-nowrap">setfacl</td>
+                  <td class="px-gutter-md py-3"><span class="px-2 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-primary">Linux</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Agrega, modifica o elimina entradas ACL granulares</td>
+                  <td class="px-gutter-md py-3 font-code text-code-sm text-on-surface whitespace-nowrap">sudo setfacl -m u:carla:rx /srv/lab/codigo</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-code text-code-md text-secondary whitespace-nowrap">net user</td>
+                  <td class="px-gutter-md py-3"><span class="px-2 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-secondary">Windows</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Crea, lista o elimina usuarios locales en CMD</td>
+                  <td class="px-gutter-md py-3 font-code text-code-sm text-on-surface whitespace-nowrap">net user ana Clave2026! /add</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-code text-code-md text-secondary whitespace-nowrap">net localgroup</td>
+                  <td class="px-gutter-md py-3"><span class="px-2 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-secondary">Windows</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Crea grupos locales y agrega miembros</td>
+                  <td class="px-gutter-md py-3 font-code text-code-sm text-on-surface whitespace-nowrap">net localgroup Desarrollo ana /add</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-code text-code-md text-secondary whitespace-nowrap">icacls</td>
+                  <td class="px-gutter-md py-3"><span class="px-2 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-secondary">Windows</span></td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-on-surface-variant">Consulta y modifica permisos NTFS desde consola</td>
+                  <td class="px-gutter-md py-3 font-code text-code-sm text-on-surface whitespace-nowrap">icacls C:\Proyectos /grant Desarrollo:(OI)(CI)M</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. TUTORIAL LINUX -->
+      <section id="tutorial-linux" class="border-b border-outline-variant bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-sm">
+            <span class="font-code text-code-sm text-primary uppercase tracking-wider" data-design-text-token="code-sm">05 · Guía paso a paso (Linux)</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Tutorial Linux: usuarios, chmod y ACL
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Ejecuta estos 6 pasos en orden en tu terminal Linux para crear una carpeta compartida protegida con permisos básicos y ACL.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+            <!-- Paso 1 -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-code text-code-sm font-semibold">Paso 1</span>
+                  <h3 class="font-title text-title-md text-on-surface">Crear usuarios</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Genera las cuentas locales con su carpeta personal (<code class="font-code">-m</code>) y shell Bash.</p>
+              </div>
+              <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                <div class="px-3 py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-code text-code-sm text-on-surface-variant">bash</span>
+                  <button type="button" data-copy-target="cmd-step-1" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                    <span class="copy-label">Copiar</span>
+                  </button>
+                </div>
+                <pre id="cmd-step-1" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto">sudo useradd -m -s /bin/bash ana
+sudo useradd -m -s /bin/bash bruno
+sudo useradd -m -s /bin/bash carla</pre>
+              </div>
+            </article>
+
+            <!-- Paso 2 -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-code text-code-sm font-semibold">Paso 2</span>
+                  <h3 class="font-title text-title-md text-on-surface">Crear grupo y agregar usuarios</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Crea el grupo <code class="font-code">dev_tp</code> y vincula a <code class="font-code">ana</code> y <code class="font-code">bruno</code>.</p>
+              </div>
+              <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                <div class="px-3 py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-code text-code-sm text-on-surface-variant">bash</span>
+                  <button type="button" data-copy-target="cmd-step-2" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                    <span class="copy-label">Copiar</span>
+                  </button>
+                </div>
+                <pre id="cmd-step-2" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto">sudo groupadd dev_tp
+sudo usermod -aG dev_tp ana
+sudo usermod -aG dev_tp bruno</pre>
+              </div>
+            </article>
+
+            <!-- Paso 3 -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-code text-code-sm font-semibold">Paso 3</span>
+                  <h3 class="font-title text-title-md text-on-surface">Crear carpeta compartida</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Crea la ruta de trabajo dentro de <code class="font-code">/srv/proyectos</code> con <code class="font-code">-p</code>.</p>
+              </div>
+              <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                <div class="px-3 py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-code text-code-sm text-on-surface-variant">bash</span>
+                  <button type="button" data-copy-target="cmd-step-3" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                    <span class="copy-label">Copiar</span>
+                  </button>
+                </div>
+                <pre id="cmd-step-3" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto">sudo mkdir -p /srv/proyectos/web</pre>
+              </div>
+            </article>
+
+            <!-- Paso 4 -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-code text-code-sm font-semibold">Paso 4</span>
+                  <h3 class="font-title text-title-md text-on-surface">Asignar propietario con chown</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Asigna a <code class="font-code">root</code> como propietario y a <code class="font-code">dev_tp</code> como grupo dueño.</p>
+              </div>
+              <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                <div class="px-3 py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-code text-code-sm text-on-surface-variant">bash</span>
+                  <button type="button" data-copy-target="cmd-step-4" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                    <span class="copy-label">Copiar</span>
+                  </button>
+                </div>
+                <pre id="cmd-step-4" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto">sudo chown root:dev_tp /srv/proyectos/web</pre>
+              </div>
+            </article>
+
+            <!-- Paso 5 -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-code text-code-sm font-semibold">Paso 5</span>
+                  <h3 class="font-title text-title-md text-on-surface">Asignar permisos con chmod</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant text-balance">Restringe el acceso a <code class="font-code">750</code>: control total para root, lectura/ejecución para el grupo y nada para otros.</p>
+              </div>
+              <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                <div class="px-3 py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-code text-code-sm text-on-surface-variant">bash</span>
+                  <button type="button" data-copy-target="cmd-step-5" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                    <span class="copy-label">Copiar</span>
+                  </button>
+                </div>
+                <pre id="cmd-step-5" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto">sudo chmod 750 /srv/proyectos/web</pre>
+              </div>
+            </article>
+
+            <!-- Paso 6 -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary font-code text-code-sm font-semibold">Paso 6</span>
+                  <h3 class="font-title text-title-md text-on-surface">Agregar ACL con setfacl y verificar</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Da acceso de lectura y entrada a <code class="font-code">carla</code> sin agregarla a <code class="font-code">dev_tp</code>, y comprueba con <code class="font-code">getfacl</code>.</p>
+              </div>
+              <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                <div class="px-3 py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-code text-code-sm text-on-surface-variant">bash</span>
+                  <button type="button" data-copy-target="cmd-step-6" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                    <span class="copy-label">Copiar</span>
+                  </button>
+                </div>
+                <pre id="cmd-step-6" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto">sudo setfacl -m u:carla:rx /srv/proyectos/web
+getfacl /srv/proyectos/web</pre>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6B. TUTORIAL WINDOWS (NTFS) -->
+      <section id="tutorial-windows" class="border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-sm">
+            <span class="font-code text-code-sm text-secondary uppercase tracking-wider">05B · Guía paso a paso (Windows)</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Tutorial Windows (NTFS)
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Ejecuta estos 5 pasos en Símbolo del sistema (CMD) o PowerShell como Administrador para configurar permisos NTFS con herencia.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+            <!-- Paso 1 Windows -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary font-code text-code-sm font-semibold">Paso 1</span>
+                  <h3 class="font-title text-title-md text-on-surface">Crear usuario</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Crea la cuenta local <code class="font-code">ana</code> con su contraseña inicial.</p>
+              </div>
+              <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                <div class="px-3 py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-code text-code-sm text-on-surface-variant">cmd</span>
+                  <button type="button" data-copy-target="cmd-win-1" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                    <span class="copy-label">Copiar</span>
+                  </button>
+                </div>
+                <pre id="cmd-win-1" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto">net user ana Clave2026! /add</pre>
+              </div>
+            </article>
+
+            <!-- Paso 2 Windows -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary font-code text-code-sm font-semibold">Paso 2</span>
+                  <h3 class="font-title text-title-md text-on-surface">Crear grupo y agregar usuario</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Crea el grupo local <code class="font-code">Desarrollo</code> e incorpora a <code class="font-code">ana</code>.</p>
+              </div>
+              <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                <div class="px-3 py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-code text-code-sm text-on-surface-variant">cmd</span>
+                  <button type="button" data-copy-target="cmd-win-2" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                    <span class="copy-label">Copiar</span>
+                  </button>
+                </div>
+                <pre id="cmd-win-2" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto">net localgroup Desarrollo /add
+net localgroup Desarrollo ana /add</pre>
+              </div>
+            </article>
+
+            <!-- Paso 3 Windows -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary font-code text-code-sm font-semibold">Paso 3</span>
+                  <h3 class="font-title text-title-md text-on-surface">Crear carpeta</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Crea el directorio de trabajo en la raíz de la unidad <code class="font-code">C:\</code>.</p>
+              </div>
+              <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                <div class="px-3 py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-code text-code-sm text-on-surface-variant">cmd</span>
+                  <button type="button" data-copy-target="cmd-win-3" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                    <span class="copy-label">Copiar</span>
+                  </button>
+                </div>
+                <pre id="cmd-win-3" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto">mkdir C:\Proyectos</pre>
+              </div>
+            </article>
+
+            <!-- Paso 4 Windows -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary font-code text-code-sm font-semibold">Paso 4</span>
+                  <h3 class="font-title text-title-md text-on-surface">Asignar permiso Modificar al grupo</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Otorga permiso de modificación heredable a archivos y subcarpetas.</p>
+              </div>
+              <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                <div class="px-3 py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-code text-code-sm text-on-surface-variant">cmd</span>
+                  <button type="button" data-copy-target="cmd-win-4" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                    <span class="copy-label">Copiar</span>
+                  </button>
+                </div>
+                <pre id="cmd-win-4" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto">icacls C:\Proyectos /grant Desarrollo:(OI)(CI)M</pre>
+              </div>
+            </article>
+
+            <!-- Paso 5 Windows -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-code text-code-sm font-semibold">Paso 5</span>
+                  <h3 class="font-title text-title-md text-on-surface">Verificar permisos</h3>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Lista la ACL actual de la carpeta para confirmar que el grupo quedó aplicado.</p>
+              </div>
+              <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                <div class="px-3 py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-code text-code-sm text-on-surface-variant">cmd</span>
+                  <button type="button" data-copy-target="cmd-win-5" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                    <span class="copy-label">Copiar</span>
+                  </button>
+                </div>
+                <pre id="cmd-win-5" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto">icacls C:\Proyectos</pre>
+              </div>
+            </article>
+
+            <!-- Tarjeta explicativa (OI), (CI) y M -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-secondary flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm text-secondary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">info</span>
+                <h3 class="font-title text-title-lg text-on-surface">¿Qué significan (OI), (CI) y M en icacls?</h3>
+              </div>
+              <ul class="space-y-3 font-body text-body-md text-on-surface-variant">
+                <li><code class="font-code text-primary">(OI) — Object Inherit:</code> los archivos nuevos creados dentro de la carpeta heredan automáticamente este permiso.</li>
+                <li><code class="font-code text-secondary">(CI) — Container Inherit:</code> las subcarpetas nuevas creadas dentro también heredan el permiso.</li>
+                <li><code class="font-code text-primary">M — Modify:</code> permite leer, escribir, ejecutar y modificar/eliminar archivos, sin otorgar Control Total.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. LABORATORIO -->
+      <section id="laboratorio" class="border-b border-outline-variant bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-sm">
+            <span class="font-code text-code-sm text-secondary uppercase tracking-wider" data-design-text-token="code-sm">06 · Actividad práctica</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Laboratorio guiado: matriz de acceso y herencia
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Crea 3 usuarios (<code class="font-code text-primary">ana</code>, <code class="font-code text-primary">bruno</code>, <code class="font-code text-primary">carla</code>) y 2 grupos (<code class="font-code text-secondary">desarrollo</code> con ana y bruno; <code class="font-code text-secondary">auditoria</code> con carla). Luego configura cuatro carpetas en <code class="font-code">/srv/lab/</code> y valida el acceso con <code class="font-code">su - usuario</code>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="p-gutter-md rounded-lg bg-surface-container border border-outline-variant flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">folder</span>
+              <div>
+                <span class="font-code text-code-md text-on-surface block">/srv/lab/codigo</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Grupo desarrollo (770) + ACL lectura para carla</span>
+              </div>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-surface-container border border-outline-variant flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">folder_shared</span>
+              <div>
+                <span class="font-code text-code-md text-on-surface block">/srv/lab/reportes</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Grupo auditoria (770) + ACL solo lectura para ana</span>
+              </div>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-surface-container border border-outline-variant flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md text-error" aria-hidden="true">folder_off</span>
+              <div>
+                <span class="font-code text-code-md text-on-surface block">/srv/lab/privado</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Propietario root:root (700) — bloqueado a los tres</span>
+              </div>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-surface-container border border-primary flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">create_new_folder</span>
+              <div>
+                <span class="font-code text-code-md text-on-surface block">/srv/lab/compartida</span>
+                <span class="font-body text-body-sm text-on-surface-variant">ACL por defecto (<code class="font-code text-primary">-d</code>) para desarrollo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta explicativa herencia ACL por defecto -->
+          <article class="p-gutter-lg rounded-lg bg-surface-container border border-primary flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-lg text-on-surface">Herencia automática con ACL por defecto (<code class="font-code text-primary">-d</code>)</h3>
+              <button type="button" data-copy-target="cmd-lab-herencia" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container-high text-primary border border-outline-variant font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                <span class="copy-label">Copiar</span>
+              </button>
+            </div>
+            <pre id="cmd-lab-herencia" class="p-gutter-md rounded-sm bg-surface-container-lowest border border-outline-variant font-code text-code-sm text-primary overflow-x-auto">sudo setfacl -d -m g:desarrollo:rwx /srv/lab/compartida</pre>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Al agregar la bandera <code class="font-code text-primary">-d</code> (<em>default</em>) sobre <code class="font-code">/srv/lab/compartida</code>, cualquier archivo o subcarpeta nueva que se cree dentro heredará automáticamente permisos <code class="font-code text-secondary">rwx</code> (o <code class="font-code">rw-</code> en archivos según máscara) para todo el grupo <code class="font-code">desarrollo</code>, evitando que otros miembros queden bloqueados al editar archivos creados por un compañero.
+            </p>
+          </article>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Tabla de resultados esperados</h3>
+            <div data-component-id="table-laboratorio" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-lg border border-outline-variant bg-surface-container">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-high border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-secondary uppercase tracking-wider">Usuario</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-secondary uppercase tracking-wider">Carpeta</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-secondary uppercase tracking-wider">Puede leer</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-secondary uppercase tracking-wider">Puede escribir</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-secondary uppercase tracking-wider">Puede ejecutar</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-container-high transition-colors">
+                    <td class="px-gutter-md py-3 font-code text-code-md text-on-surface">ana (desarrollo)</td>
+                    <td class="px-gutter-md py-3 font-code text-code-sm text-secondary">/srv/lab/codigo</td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-primary font-label text-label-md text-primary">Sí</span></td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-primary font-label text-label-md text-primary">Sí</span></td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-primary font-label text-label-md text-primary">Sí</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-high transition-colors">
+                    <td class="px-gutter-md py-3 font-code text-code-md text-on-surface">bruno (desarrollo)</td>
+                    <td class="px-gutter-md py-3 font-code text-code-sm text-secondary">/srv/lab/reportes</td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-error-container font-label text-label-md text-on-error-container">No</span></td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-error-container font-label text-label-md text-on-error-container">No</span></td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-error-container font-label text-label-md text-on-error-container">No</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-high transition-colors">
+                    <td class="px-gutter-md py-3 font-code text-code-md text-on-surface">carla (auditoria)</td>
+                    <td class="px-gutter-md py-3 font-code text-code-sm text-secondary">/srv/lab/codigo</td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-primary font-label text-label-md text-primary">Sí (ACL)</span></td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-error-container font-label text-label-md text-on-error-container">No</span></td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-primary font-label text-label-md text-primary">Sí (ACL)</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-high transition-colors">
+                    <td class="px-gutter-md py-3 font-code text-code-md text-on-surface">ana (desarrollo)</td>
+                    <td class="px-gutter-md py-3 font-code text-code-sm text-secondary">/srv/lab/reportes</td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-primary font-label text-label-md text-primary">Sí (ACL)</span></td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-error-container font-label text-label-md text-on-error-container">No</span></td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-primary font-label text-label-md text-primary">Sí (ACL)</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-high transition-colors">
+                    <td class="px-gutter-md py-3 font-code text-code-md text-on-surface">carla (auditoria)</td>
+                    <td class="px-gutter-md py-3 font-code text-code-sm text-secondary">/srv/lab/privado</td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-error-container font-label text-label-md text-on-error-container">No</span></td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-error-container font-label text-label-md text-on-error-container">No</span></td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-error-container font-label text-label-md text-on-error-container">No</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-high transition-colors">
+                    <td class="px-gutter-md py-3 font-code text-code-md text-on-surface">ana / bruno (desarrollo)</td>
+                    <td class="px-gutter-md py-3 font-code text-code-sm text-primary">/srv/lab/compartida</td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-primary font-label text-label-md text-primary">Sí (heredado)</span></td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-primary font-label text-label-md text-primary">Sí (heredado)</span></td>
+                    <td class="px-gutter-md py-3"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-primary font-label text-label-md text-primary">Sí (heredado)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. EVIDENCIAS TIPO TUTORIAL PASO A PASO (CAPTURAS REALES DEL TRABAJO) -->
+      <section id="evidencias" class="border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-sm">
+            <span class="font-code text-code-sm text-primary uppercase tracking-wider" data-design-text-token="code-sm">07 · Tutorial práctico y evidencias reales</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Evidencias: guía paso a paso
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Secuencia real ejecutada en Ubuntu Server por el equipo. Cada paso incluye los comandos utilizados, su explicación y la captura real obtenida en la terminal.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-lg">
+            <!-- Paso 1 -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+              <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-primary font-code text-code-sm text-primary">Paso 1 de 5</span>
+                  <h3 class="font-title text-title-lg text-on-surface">Identificación del equipo y creación de usuarios</h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Se registra el usuario, host y fecha de trabajo (<code class="font-code text-secondary">whoami; hostname; date</code>), se crean las cuentas <code class="font-code text-primary">ana</code>, <code class="font-code text-primary">bruno</code> y <code class="font-code text-primary">carla</code> con shell <code class="font-code">/bin/bash</code> y se validan con <code class="font-code">getent passwd</code>.
+                </p>
+                <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                  <div class="px-gutter-md py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                    <span class="font-code text-code-sm text-on-surface-variant">bash · root@ubuntu</span>
+                    <button type="button" data-copy-target="ev-code-1" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-surface-bright transition-colors">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                      <span class="copy-label">Copiar</span>
+                    </button>
+                  </div>
+                  <pre id="ev-code-1" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto leading-relaxed">whoami; hostname; date
+useradd -m -s /bin/bash ana
+useradd -m -s /bin/bash bruno
+useradd -m -s /bin/bash carla
+getent passwd ana bruno carla</pre>
+                </div>
+                <p class="font-code text-code-sm text-primary">
+                  Resultado real: root en ubuntu con UID 1001 (ana), 1002 (bruno) y 1003 (carla) activos.
+                </p>
+              </div>
+              <div class="lg:col-span-5">
+                <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden p-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0yhzV8PPtHdgf9Jv5OxnVqs-ShXFbzaU1FoPes-4QHcgwDp-RkqnU4qjTbgvecxYFlxmqVMXrmcKjJ4E3c7HTVUnKXGkw21iQHP2YADveM7OxiR6QteVpBNZCnmqBYfpz_tVjCUErI3BFBA9fmqBVhMizIAsJ5CuIR8GczDWZ5QaDaaEgRoV5_O6076N5_ggYJ9kvPqzMaAzC6SpC55K4B6v1ZD4_DBF167d3k5BwiTUhuSmG7cyC" alt="Captura real Paso 1: creación de usuarios ana, bruno y carla y verificación con getent passwd" class="w-full h-auto rounded-sm object-contain" data-stitch-original-src="3287e7f470d3b185===../../images/trabajo_paso_1.png">
+                </div>
+              </div>
+            </article>
+
+            <!-- Paso 2 -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+              <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-primary font-code text-code-sm text-primary">Paso 2 de 5</span>
+                  <h3 class="font-title text-title-lg text-on-surface">Creación de grupos y asignación de miembros</h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Se crean los grupos <code class="font-code text-primary">desarrollo</code> y <code class="font-code text-secondary">auditoria</code>, se agrega a <code class="font-code">ana</code> y <code class="font-code">bruno</code> a <code class="font-code">desarrollo</code> y a <code class="font-code">carla</code> a <code class="font-code">auditoria</code> mediante <code class="font-code">usermod -aG</code>, comprobando con <code class="font-code">id</code>.
+                </p>
+                <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                  <div class="px-gutter-md py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                    <span class="font-code text-code-sm text-on-surface-variant">bash · root@ubuntu</span>
+                    <button type="button" data-copy-target="ev-code-2" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-surface-bright transition-colors">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                      <span class="copy-label">Copiar</span>
+                    </button>
+                  </div>
+                  <pre id="ev-code-2" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto leading-relaxed">groupadd desarrollo
+groupadd auditoria
+usermod -aG desarrollo ana
+usermod -aG desarrollo bruno
+usermod -aG auditoria carla
+id ana; id bruno; id carla</pre>
+                </div>
+                <p class="font-code text-code-sm text-primary">
+                  Resultado real: ana y bruno pertenecen a 1004(desarrollo); carla pertenece a 1005(auditoria).
+                </p>
+              </div>
+              <div class="lg:col-span-5">
+                <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden p-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrChDpWkUxwJXCVgPKFIhkFsVpOTq1b7oGhzOYAYDwbXh3xgdcoy104uzh2KbVt3PGqFWRuuR_v3M6v837PcZTwsVnBQXajNY1l5lUxrvrcW8izQ_FXC8wxpHiLmHpcY4MO4nI-lIcANRaYHMBSHtaRtBsV2QQ2P4UPXvZ3o9ttP7i2rBJCBoueq0rqLTxjHRniVFJWzyT4As8EHvX6LEm1uSuQMYCRHehbcC35lkU7eBbYFQ0Mgtl75" alt="Captura real Paso 2: creación de grupos desarrollo y auditoria y verificación con id" class="w-full h-auto rounded-sm object-contain" data-stitch-original-src="bd9f9d58d1db0712===../../images/trabajo_paso_2.png">
+                </div>
+              </div>
+            </article>
+
+            <!-- Paso 3 -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+              <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-primary font-code text-code-sm text-primary">Paso 3 de 5</span>
+                  <h3 class="font-title text-title-lg text-on-surface">Estructura de carpetas, propietarios y permisos base</h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Se crean las tres carpetas del laboratorio (<code class="font-code">codigo</code>, <code class="font-code">reportes</code> y <code class="font-code">privado</code>), se asignan sus grupos con <code class="font-code">chown</code> y se restringen con <code class="font-code">chmod 770</code> y <code class="font-code">chmod 700</code>.
+                </p>
+                <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                  <div class="px-gutter-md py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                    <span class="font-code text-code-sm text-on-surface-variant">bash · root@ubuntu</span>
+                    <button type="button" data-copy-target="ev-code-3" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-surface-bright transition-colors">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                      <span class="copy-label">Copiar</span>
+                    </button>
+                  </div>
+                  <pre id="ev-code-3" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto leading-relaxed">mkdir -p /srv/lab/codigo /srv/lab/reportes /srv/lab/privado
+chown root:desarrollo /srv/lab/codigo
+chmod 770 /srv/lab/codigo
+chown root:auditoria /srv/lab/reportes
+chmod 770 /srv/lab/reportes
+chmod 700 /srv/lab/privado
+ls -l /srv/lab</pre>
+                </div>
+                <p class="font-code text-code-sm text-primary">
+                  Resultado real: codigo (drwxrwx--- root desarrollo), privado (drwx------ root root) y reportes (drwxrwx--- root auditoria).
+                </p>
+              </div>
+              <div class="lg:col-span-5">
+                <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden p-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBW0UA3uyjZhFLBIW4MEiT4oMnakrDXopgACQ_0zvK_3ar2K-a_65ed97lHI7Imt3fgxnv04p8jTL-mDKdJHh-qxFLLkyfvaLdw9PsB0iIeCT6vBIf8V1Tflee0436riDi8WmEtEbkHS7TOhtetQ36b5Zo-N9rew_Kyw-f5pWO7zZs6LHU57xC9ASC3MqSuZJTOuITnue1I39LAMQPUZMbP90290L3yN2Bu7ZVaBLFj6UcHXEbpr0w" alt="Captura real Paso 3: estructura /srv/lab con permisos 770 y 700 verificados con ls -l" class="w-full h-auto rounded-sm object-contain" data-stitch-original-src="f1c6e7dbfdfcb661===../../images/trabajo_paso_3.png">
+                </div>
+              </div>
+            </article>
+
+            <!-- Paso 4 -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+              <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-primary font-code text-code-sm text-primary">Paso 4 de 5</span>
+                  <h3 class="font-title text-title-lg text-on-surface">Aplicación de ACL con setfacl y verificación (+)</h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Se asigna lectura y ejecución (<code class="font-code text-primary">rx</code>) a <code class="font-code">carla</code> en <code class="font-code">codigo</code> y a <code class="font-code">ana</code> en <code class="font-code">reportes</code>, confirmando la presencia del signo <code class="font-code">+</code> en <code class="font-code">ls -ld</code> y las entradas ACL en <code class="font-code">getfacl</code>.
+                </p>
+                <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                  <div class="px-gutter-md py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                    <span class="font-code text-code-sm text-on-surface-variant">bash · root@ubuntu</span>
+                    <button type="button" data-copy-target="ev-code-4" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-surface-bright transition-colors">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                      <span class="copy-label">Copiar</span>
+                    </button>
+                  </div>
+                  <pre id="ev-code-4" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto leading-relaxed">setfacl -m u:carla:rx /srv/lab/codigo
+setfacl -m u:ana:rx /srv/lab/reportes
+ls -ld /srv/lab/codigo
+getfacl /srv/lab/codigo</pre>
+                </div>
+                <p class="font-code text-code-sm text-primary">
+                  Resultado real: drwxrwx---+ 2 root desarrollo y user:carla:r-x en la salida de getfacl.
+                </p>
+              </div>
+              <div class="lg:col-span-5">
+                <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden p-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA08Q0wI9ArdOKL9XR_uPRGsrzS1LIvlrakzu9vRY39RZRVcS9hnDWd4RUPb1trpsnAUdWhiBSMMBBxsltZKh0Tv8eYhAkzCESa5M-fAj4YO9jWmKwT5keXI9Srwx75IsnelQeWb410-Ln0VBByirpUD_cx3PXPm9-nPv1c0olAqef3xVrr952c5Cx6L23q2O1v3KQ4u2QKJWnCGDrXL83OhGADs-UaDKTCPyUy3bzTywGZjTz7NuE" alt="Captura real Paso 4: aplicación de setfacl y verificación del signo + y getfacl" class="w-full h-auto rounded-sm object-contain" data-stitch-original-src="d6c7fb3b2dfa0cff===../../images/trabajo_paso_4.png">
+                </div>
+              </div>
+            </article>
+
+            <!-- Paso 5 -->
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+              <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-secondary font-code text-code-sm text-secondary">Paso 5 de 5</span>
+                  <h3 class="font-title text-title-lg text-on-surface">Pruebas de acceso por usuario con sudo -u</h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Se crea <code class="font-code">/srv/lab/codigo/nota.txt</code> y se prueban lecturas y escrituras con <code class="font-code">sudo -u</code> para <code class="font-code">carla</code>, <code class="font-code">ana</code> y <code class="font-code">bruno</code> sobre <code class="font-code">codigo</code>, <code class="font-code">reportes</code> y <code class="font-code">privado</code>. Al no contar con permiso de paso en la carpeta padre o escritura en los destinos bloqueados, la terminal responde <code class="font-code text-error">Permission denied</code>.
+                </p>
+                <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                  <div class="px-gutter-md py-2 bg-surface-container-high border-b border-outline-variant flex items-center justify-between">
+                    <span class="font-code text-code-sm text-on-surface-variant">bash · root@ubuntu</span>
+                    <button type="button" data-copy-target="ev-code-5" class="copy-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container text-primary border border-outline-variant font-label text-label-md hover:bg-surface-bright transition-colors">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                      <span class="copy-label">Copiar</span>
+                    </button>
+                  </div>
+                  <pre id="ev-code-5" class="p-gutter-md font-code text-code-sm text-on-surface overflow-x-auto leading-relaxed">echo &#34;datos del proyecto&#34; &gt; /srv/lab/codigo/nota.txt
+sudo -u carla ls /srv/lab/codigo
+sudo -u carla cat /srv/lab/codigo/nota.txt
+sudo -u carla touch /srv/lab/codigo/prueba.txt
+sudo -u ana touch /srv/lab/codigo/ana.txt
+sudo -u bruno ls /srv/lab/reportes
+sudo -u carla ls /srv/lab/privado</pre>
+                </div>
+                <p class="font-code text-code-sm text-secondary">
+                  Observación de laboratorio: se registran los bloqueos Permission denied y se verifica la importancia de revisar permisos de carpetas padre (/srv/lab).
+                </p>
+              </div>
+              <div class="lg:col-span-5">
+                <div class="rounded-DEFAULT bg-surface-container-lowest border border-outline-variant overflow-hidden p-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxwccuO1DCvuGZMy5d0SfQFODUFAcEMJ4K0AV0VgIO6yYkOODcUmu4wsb4hkPob5VbwhkcM9HY-AdRZ_Q5i9ReKK_9y9r-PXhXTYU8yRNdnj0hAmBCOZFXag98UWOsh7_GvIjLsnXPU7KUxsUEJF3jzzve_QxDc-b7WnjQx6OJMc7M2wfNIZqaXaXC8HtGD8AOM1qT_yGrEh4T-sKtS2fOsO_05M7kqklzQdR727fbGW-fGPIO9GI" alt="Captura real Paso 5: pruebas de acceso con sudo -u para carla, ana y bruno" class="w-full h-auto rounded-sm object-contain" data-stitch-original-src="ba059103d35f09f4===../../images/trabajo_paso_5.png">
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. DIAGNÓSTICO (7 CASOS) -->
+      <section id="diagnostico" class="border-b border-outline-variant bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-sm">
+            <span class="font-code text-code-sm text-secondary uppercase tracking-wider" data-design-text-token="code-sm">08 · Resolución de problemas</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Diagnóstico de errores frecuentes
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Despliega cada caso para revisar la causa raíz y el comando que lo soluciona.
+            </p>
+          </div>
+
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-sm max-w-4xl">
+            <details class="group rounded-lg bg-surface-container border border-outline-variant overflow-hidden" open>
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface">1. Error &#34;Permission denied&#34; al intentar leer o escribir</span>
+                <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant bg-surface-container-low space-y-2">
+                <p class="font-body text-body-md text-on-surface-variant">Ocurre cuando tu usuario no es el propietario, no pertenece al grupo asignado o no tiene una entrada ACL válida. Revisa los permisos reales y la máscara ACL:</p>
+                <pre class="p-3 rounded-sm bg-surface-container-lowest font-code text-code-sm text-primary overflow-x-auto">ls -ld /ruta/carpeta &amp;&amp; getfacl /ruta/carpeta</pre>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline-variant overflow-hidden">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface">2. Usuario sin acceso por no estar en el grupo</span>
+                <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant bg-surface-container-low space-y-2">
+                <p class="font-body text-body-md text-on-surface-variant">Confirma con <code class="font-code text-secondary">id usuario</code> si el grupo aparece listado. Si falta, agrégalo sin olvidar <code class="font-code text-primary">-aG</code>:</p>
+                <pre class="p-3 rounded-sm bg-surface-container-lowest font-code text-code-sm text-primary overflow-x-auto">sudo usermod -aG dev_tp ana</pre>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline-variant overflow-hidden">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface">3. Cambios de grupo que no se aplican hasta reiniciar sesión</span>
+                <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant bg-surface-container-low space-y-2">
+                <p class="font-body text-body-md text-on-surface-variant">La sesión abierta guarda los grupos iniciales. Cierra y vuelve a iniciar sesión o actualiza el grupo activo con:</p>
+                <pre class="p-3 rounded-sm bg-surface-container-lowest font-code text-code-sm text-primary overflow-x-auto">newgrp dev_tp</pre>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline-variant overflow-hidden">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface">4. Olvidar el permiso de ejecución (x) en carpetas</span>
+                <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant bg-surface-container-low space-y-2">
+                <p class="font-body text-body-md text-on-surface-variant">En directorios, <code class="font-code text-secondary">r</code> solo deja listar nombres, pero <code class="font-code text-primary">x</code> es obligatorio para entrar con <code class="font-code">cd</code>. Usa <code class="font-code">750</code> en lugar de <code class="font-code">640</code>:</p>
+                <pre class="p-3 rounded-sm bg-surface-container-lowest font-code text-code-sm text-primary overflow-x-auto">sudo chmod 750 /srv/proyectos/web</pre>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline-variant overflow-hidden">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface">5. ACL que no se ve porque falta revisar el símbolo &#34;+&#34; en ls -l</span>
+                <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant bg-surface-container-low space-y-2">
+                <p class="font-body text-body-md text-on-surface-variant">El comando <code class="font-code">ls -l</code> solo agrega un signo <code class="font-code text-primary">+</code> (ej. <code class="font-code">drwxr-x---+</code>). Para ver el detalle completo usa:</p>
+                <pre class="p-3 rounded-sm bg-surface-container-lowest font-code text-code-sm text-primary overflow-x-auto">getfacl /srv/proyectos/web</pre>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline-variant overflow-hidden">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface">6. La máscara ACL limita los permisos efectivos</span>
+                <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant bg-surface-container-low space-y-2">
+                <p class="font-body text-body-md text-on-surface-variant">La línea <code class="font-code text-secondary">mask::</code> actúa como techo máximo y reduce los permisos reales efectivos de usuarios y grupos con ACL (marcados con <code class="font-code text-error">#effective:</code> en <code class="font-code">getfacl</code>). Amplía la máscara con:</p>
+                <pre class="p-3 rounded-sm bg-surface-container-lowest font-code text-code-sm text-primary overflow-x-auto">setfacl -m m::rwx carpeta</pre>
+              </div>
+            </details>
+
+            <details class="group rounded-lg bg-surface-container border border-outline-variant overflow-hidden">
+              <summary class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md cursor-pointer list-none hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="font-title text-title-md text-on-surface">7. Windows: acceso denegado aunque el usuario está en el grupo</span>
+                <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant bg-surface-container-low space-y-2">
+                <p class="font-body text-body-md text-on-surface-variant">En Windows, el token de seguridad del usuario se genera al iniciar sesión. Es necesario cerrar sesión y volver a entrar, y luego verificar la herencia de permisos con <code class="font-code text-secondary">icacls</code>:</p>
+                <pre class="p-3 rounded-sm bg-surface-container-lowest font-code text-code-sm text-secondary overflow-x-auto">icacls C:\Proyectos</pre>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. EVALUACIÓN INTERACTIVA Y CUESTIONARIO (UNIFICADA, 8 PREGUNTAS + 3 RETOS) -->
+      <section id="evaluacion" class="border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <span class="font-code text-code-sm text-primary uppercase tracking-wider" data-design-text-token="code-sm">09 · Autoevaluación</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                Evaluación interactiva y cuestionario
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">
+                Responde las 8 preguntas de selección múltiple y los 3 retos de consola para calcular tu nota (escala 1,0 a 7,0 con 60% de exigencia).
+              </p>
+            </div>
+            <button id="eval-reset-btn" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-DEFAULT bg-surface-container-high text-secondary border border-outline-variant font-label text-label-lg hover:bg-surface-bright transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+              <span>Reiniciar evaluación</span>
+            </button>
+          </div>
+
+          <!-- Marcador en vivo -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md max-w-4xl">
+            <div class="p-gutter-md rounded-lg bg-surface-container border border-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">Respondidas</span>
+              <span id="eval-answered" class="font-code text-title-lg text-on-surface tabular-nums">0 / 8</span>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-surface-container border border-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">Puntaje</span>
+              <span id="eval-score" class="font-code text-title-lg text-primary tabular-nums">0 / 8</span>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-surface-container border border-primary flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">Nota (60% exig.)</span>
+              <span id="eval-grade" class="font-code text-title-lg text-primary tabular-nums">1,0</span>
+            </div>
+          </div>
+
+          <!-- 8 Preguntas -->
+          <div class="grid grid-cols-1 gap-gutter-lg max-w-4xl">
+            <!-- P1 -->
+            <article class="eval-q p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md" data-correct="b" data-hint="Pista: suma los valores binarios r=4, w=2, x=1 para cada grupo (u, g, o).">
+              <h3 class="font-title text-title-md text-on-surface">1. ¿Qué permiso octal en Linux otorga control total al propietario (rwx), lectura y ejecución al grupo (r-x) y ningún permiso a otros (---)?</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <button type="button" data-opt="a" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-code text-code-md text-on-surface hover:border-secondary transition-colors">A) 640</button>
+                <button type="button" data-opt="b" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-code text-code-md text-on-surface hover:border-secondary transition-colors">B) 750</button>
+                <button type="button" data-opt="c" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-code text-code-md text-on-surface hover:border-secondary transition-colors">C) 755</button>
+              </div>
+              <p class="eval-fb hidden font-body text-body-sm p-3 rounded-sm"></p>
+            </article>
+
+            <!-- P2 -->
+            <article class="eval-q p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md" data-correct="a" data-hint="Pista: recuerda la opción que significa &#39;append&#39; (agregar) para no borrar los grupos previos.">
+              <h3 class="font-title text-title-md text-on-surface">2. ¿Qué comando agrega un usuario a un grupo secundario en Linux sin borrar sus grupos actuales?</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <button type="button" data-opt="a" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-code text-code-sm text-on-surface hover:border-secondary transition-colors">A) usermod -aG grupo user</button>
+                <button type="button" data-opt="b" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-code text-code-sm text-on-surface hover:border-secondary transition-colors">B) usermod -G grupo user</button>
+                <button type="button" data-opt="c" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-code text-code-sm text-on-surface hover:border-secondary transition-colors">C) groupadd user grupo</button>
+              </div>
+              <p class="eval-fb hidden font-body text-body-sm p-3 rounded-sm"></p>
+            </article>
+
+            <!-- P3 -->
+            <article class="eval-q p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md" data-correct="c" data-hint="Pista: ls -l usa ese símbolo al final cuando hay permisos adicionales más allá de ugo.">
+              <h3 class="font-title text-title-md text-on-surface">3. En ls -l, ¿qué indica el símbolo &#34;+&#34; al final de la cadena de permisos (ej. drwxr-x---+)?</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <button type="button" data-opt="a" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">A) Carpeta oculta del sistema</button>
+                <button type="button" data-opt="b" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">B) Enlace simbólico activo</button>
+                <button type="button" data-opt="c" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">C) Tiene reglas ACL extendidas</button>
+              </div>
+              <p class="eval-fb hidden font-body text-body-sm p-3 rounded-sm"></p>
+            </article>
+
+            <!-- P4 -->
+            <article class="eval-q p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md" data-correct="b" data-hint="Pista: piensa en qué permiso se necesita para entrar a una carpeta con cd.">
+              <h3 class="font-title text-title-md text-on-surface">4. ¿Por qué un usuario con permiso de lectura (r) en una carpeta no puede entrar con cd?</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <button type="button" data-opt="a" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">A) Falta permiso de escritura (w)</button>
+                <button type="button" data-opt="b" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">B) Falta permiso de ejecución (x)</button>
+                <button type="button" data-opt="c" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">C) Necesita permiso de root</button>
+              </div>
+              <p class="eval-fb hidden font-body text-body-sm p-3 rounded-sm"></p>
+            </article>
+
+            <!-- P5 -->
+            <article class="eval-q p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md" data-correct="a" data-hint="Pista: es el comando de consola de Windows equivalente a gestionar listas ACL en NTFS.">
+              <h3 class="font-title text-title-md text-on-surface">5. ¿Qué herramienta de consola permite administrar permisos NTFS (ACL) en Windows?</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <button type="button" data-opt="a" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-code text-code-md text-on-surface hover:border-secondary transition-colors">A) icacls</button>
+                <button type="button" data-opt="b" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-code text-code-md text-on-surface hover:border-secondary transition-colors">B) getfacl</button>
+                <button type="button" data-opt="c" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-code text-code-md text-on-surface hover:border-secondary transition-colors">C) net user</button>
+              </div>
+              <p class="eval-fb hidden font-body text-body-sm p-3 rounded-sm"></p>
+            </article>
+
+            <!-- P6 (nueva) -->
+            <article class="eval-q p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md" data-correct="b" data-hint="Pista: chown sigue el formato usuario:grupo sobre el archivo indicado.">
+              <h3 class="font-title text-title-md text-on-surface">6. ¿Qué hace el comando chown ana:ventas informe.txt?</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <button type="button" data-opt="a" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">A) Crea el usuario ana y el grupo ventas</button>
+                <button type="button" data-opt="b" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">B) Cambia el propietario a ana y el grupo a ventas</button>
+                <button type="button" data-opt="c" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">C) Otorga permiso 777 a informe.txt</button>
+              </div>
+              <p class="eval-fb hidden font-body text-body-sm p-3 rounded-sm"></p>
+            </article>
+
+            <!-- P7 (nueva) -->
+            <article class="eval-q p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md" data-correct="c" data-hint="Pista: getfacl es un comando de solo lectura para inspeccionar permisos extendidos.">
+              <h3 class="font-title text-title-md text-on-surface">7. ¿Qué muestra el comando getfacl?</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <button type="button" data-opt="a" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">A) Las contraseñas cifradas de los usuarios</button>
+                <button type="button" data-opt="b" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">B) Los procesos activos en segundo plano</button>
+                <button type="button" data-opt="c" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">C) El propietario, grupo, máscara y entradas ACL del recurso</button>
+              </div>
+              <p class="eval-fb hidden font-body text-body-sm p-3 rounded-sm"></p>
+            </article>
+
+            <!-- P8 (nueva) -->
+            <article class="eval-q p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md" data-correct="a" data-hint="Pista: en NTFS permite trabajar y borrar archivos, pero sin llegar a cambiar permisos como Control total.">
+              <h3 class="font-title text-title-md text-on-surface">8. ¿Qué significa el permiso Modificar (M) en NTFS?</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <button type="button" data-opt="a" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">A) Leer, escribir, ejecutar y eliminar archivos</button>
+                <button type="button" data-opt="b" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">B) Solo ver propiedades de la carpeta</button>
+                <button type="button" data-opt="c" class="eval-opt text-left px-4 py-2.5 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface hover:border-secondary transition-colors">C) Cambiar el propietario del disco completo</button>
+              </div>
+              <p class="eval-fb hidden font-body text-body-sm p-3 rounded-sm"></p>
+            </article>
+          </div>
+
+          <!-- 3 Retos de escribir comandos -->
+          <div class="flex flex-col gap-gutter-md pt-gutter-md">
+            <h3 class="font-title text-title-lg text-on-surface">Retos prácticos: completa el comando</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+              <article class="cmd-challenge p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md" data-answer="setfacl">
+                <h4 class="font-title text-title-md text-on-surface">Reto A · Asignar ACL</h4>
+                <p class="font-body text-body-sm text-on-surface-variant">Dar lectura y ejecución a <code class="font-code text-primary">carla</code> en <code class="font-code">/srv/lab</code>:</p>
+                <div class="p-3 rounded-sm bg-surface-container-lowest border border-outline-variant font-code text-code-sm text-on-surface flex items-center gap-2 flex-wrap">
+                  <span class="text-primary">sudo</span>
+                  <input type="text" placeholder="comando" class="cmd-input w-28 px-2 py-1 rounded-sm bg-surface-container border border-outline-variant font-code text-code-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <span>-m u:carla:rx /srv/lab</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" class="cmd-check px-3 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors">Comprobar</button>
+                  <span class="cmd-status font-code text-code-sm text-on-surface-variant"></span>
+                </div>
+              </article>
+
+              <article class="cmd-challenge p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md" data-answer="getfacl">
+                <h4 class="font-title text-title-md text-on-surface">Reto B · Inspeccionar ACL</h4>
+                <p class="font-body text-body-sm text-on-surface-variant">Listar todas las reglas ACL activas en <code class="font-code">/srv/lab</code>:</p>
+                <div class="p-3 rounded-sm bg-surface-container-lowest border border-outline-variant font-code text-code-sm text-on-surface flex items-center gap-2 flex-wrap">
+                  <input type="text" placeholder="comando" class="cmd-input w-28 px-2 py-1 rounded-sm bg-surface-container border border-outline-variant font-code text-code-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <span>/srv/lab</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" class="cmd-check px-3 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors">Comprobar</button>
+                  <span class="cmd-status font-code text-code-sm text-on-surface-variant"></span>
+                </div>
+              </article>
+
+              <article class="cmd-challenge p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md" data-answer="chown">
+                <h4 class="font-title text-title-md text-on-surface">Reto C · Cambiar propietario</h4>
+                <p class="font-body text-body-sm text-on-surface-variant">Asignar <code class="font-code">root:dev_tp</code> como dueño de <code class="font-code">/srv/lab</code>:</p>
+                <div class="p-3 rounded-sm bg-surface-container-lowest border border-outline-variant font-code text-code-sm text-on-surface flex items-center gap-2 flex-wrap">
+                  <span class="text-primary">sudo</span>
+                  <input type="text" placeholder="comando" class="cmd-input w-28 px-2 py-1 rounded-sm bg-surface-container border border-outline-variant font-code text-code-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <span>root:dev_tp /srv/lab</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" class="cmd-check px-3 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors">Comprobar</button>
+                  <span class="cmd-status font-code text-code-sm text-on-surface-variant"></span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. BIBLIOGRAFÍA (CON ENLACES REALES) -->
+      <section id="bibliografia" class="bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl flex flex-col gap-gutter-sm">
+            <span class="font-code text-code-sm text-secondary uppercase tracking-wider" data-design-text-token="code-sm">10 · Referencias</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Bibliografía y herramientas de IA
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-on-surface">Fuentes oficiales consultadas</h3>
+              <ul class="space-y-3 font-body text-body-md text-on-surface-variant">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">menu_book</span>
+                  <span>
+                    <strong class="text-on-surface">Linux man-pages (man7.org):</strong>
+                    <a href="https://man7.org/linux/man-pages/man1/chmod.1.html" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-secondary">chmod(1)</a>,
+                    <a href="https://man7.org/linux/man-pages/man1/chown.1.html" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-secondary">chown(1)</a>,
+                    <a href="https://man7.org/linux/man-pages/man1/setfacl.1.html" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-secondary">setfacl(1)</a> y
+                    <a href="https://man7.org/linux/man-pages/man1/getfacl.1.html" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-secondary">getfacl(1)</a>.
+                  </span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-title-md mt-0.5" aria-hidden="true">menu_book</span>
+                  <span>
+                    <strong class="text-on-surface">Microsoft Learn:</strong>
+                    <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls" target="_blank" rel="noopener noreferrer" class="text-secondary underline hover:text-primary">Comando icacls</a> y
+                    <a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc771865(v=ws.11)" target="_blank" rel="noopener noreferrer" class="text-secondary underline hover:text-primary">Comando net user</a>.
+                  </span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">menu_book</span>
+                  <span>
+                    <strong class="text-on-surface">Ubuntu Server Guide:</strong>
+                    <a href="https://documentation.ubuntu.com/server/explanation/intro-to/security/" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:text-secondary">Documentación oficial de Ubuntu Server</a>.
+                  </span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="p-gutter-lg rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-on-surface">Herramientas de IA y fuentes adicionales</h3>
+              <ul id="ai-list" class="space-y-2 font-body text-body-md text-on-surface-variant">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-title-md mt-0.5" aria-hidden="true">smart_toy</span>
+                  <span>Stitch (Google) para diseño de interfaz, y asistentes de IA para apoyo en redacción técnica verificada.</span>
+                </li>
+              </ul>
+              <div class="pt-gutter-sm border-t border-outline-variant flex flex-col sm:flex-row gap-gutter-sm">
+                <input id="new-ref-input" type="text" placeholder="Agregar nueva fuente o herramienta..." class="flex-1 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+                <button id="add-ref-btn" type="button" class="px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors">
+                  Agregar
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-center sm:text-left">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">terminal</span>
+          <span class="font-title text-title-md text-on-surface">Grupo 7</span>
+          <span class="text-outline">·</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Sistemas Operativos · 3° Medio Programación (TP)</span>
+        </div>
+        <span class="font-code text-code-sm text-secondary">Año 2026</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Botón flotante para volver arriba -->
+  <a id="back-to-top" href="#inicio" aria-label="Volver arriba" class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center border border-primary hover:bg-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+  </a>
+
+  <script>
+    // Barra de progreso de lectura
+    const progressEl = document.getElementById('reading-progress');
+    if (progressEl) {
+      window.addEventListener('scroll', () => {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        progressEl.style.width = `${pct}%`;
+      }, { passive: true });
+    }
+
+    // Menú hamburguesa móvil
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-menu-drawer');
+    const mobileIcon = document.getElementById('mobile-menu-icon');
+
+    if (mobileBtn && mobileDrawer && mobileIcon) {
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileDrawer.classList.contains('hidden');
+        mobileDrawer.classList.toggle('hidden', isOpen);
+        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+        mobileIcon.textContent = isOpen ? 'menu' : 'close';
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          mobileIcon.textContent = 'menu';
+        });
+      });
+    }
+
+    // Pestañas de Fundamentos Técnicos
+    const tabs = document.querySelectorAll('.fund-tab');
+    const panels = document.querySelectorAll('.fund-panel');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('aria-controls');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          t.setAttribute('tabindex', active ? '0' : '-1');
+          t.classList.toggle('bg-surface-container-high', active);
+          t.classList.toggle('text-primary', active);
+          t.classList.toggle('text-on-surface-variant', !active);
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.id !== targetId;
+        });
+      });
+    });
+
+    // Botones Copiar
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const targetEl = document.getElementById(targetId);
+        const label = btn.querySelector('.copy-label');
+        if (!targetEl || !label) return;
+        const text = targetEl.textContent.trim();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          }
+        } catch (_) {}
+        label.textContent = 'Copiado';
+        setTimeout(() => {
+          label.textContent = 'Copiar';
+        }, 1500);
+      });
+    });
+
+    // Vista previa al subir captura real en Evidencias
+    document.querySelectorAll('.evidence-file').forEach((input) => {
+      input.addEventListener('change', () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const wrap = input.closest('.evidence-drop');
+        const img = wrap ? wrap.querySelector('.evidence-preview') : null;
+        if (!wrap || !img) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          img.src = e.target.result;
+          img.classList.remove('hidden');
+          wrap.querySelectorAll('span').forEach((s) => s.classList.add('hidden'));
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // Evaluación unificada de 8 preguntas
+    const evalQuestions = document.querySelectorAll('.eval-q');
+    const answeredEl = document.getElementById('eval-answered');
+    const scoreEl = document.getElementById('eval-score');
+    const gradeEl = document.getElementById('eval-grade');
+    const resetBtn = document.getElementById('eval-reset-btn');
+    const answersState = new Map();
+
+    const explanations = {
+      0: 'Correcto: 7 (rwx) para propietario, 5 (r-x) para grupo y 0 (---) para otros.',
+      1: 'Correcto: -aG agrega el grupo secundario conservando los grupos actuales.',
+      2: 'Correcto: el símbolo "+" en ls -l indica que existen reglas ACL extendidas.',
+      3: 'Correcto: en carpetas el bit x permite atravesar y entrar con cd.',
+      4: 'Correcto: icacls administra permisos NTFS desde CMD o PowerShell.',
+      5: 'Correcto: chown ana:ventas cambia el usuario propietario a ana y el grupo a ventas.',
+      6: 'Correcto: getfacl muestra el propietario, grupo, máscara y entradas ACL del recurso.',
+      7: 'Correcto: Modificar (M) permite leer, escribir, ejecutar y eliminar archivos.'
+    };
+
+    function calcChileanGrade(correct, total) {
+      const pct = correct / total;
+      if (pct >= 0.6) {
+        return (4.0 + ((pct - 0.6) / 0.4) * 3.0).toFixed(1).replace('.', ',');
+      }
+      return (1.0 + (pct / 0.6) * 3.0).toFixed(1).replace('.', ',');
+    }
+
+    function updateEval() {
+      let correct = 0;
+      answersState.forEach((v) => { if (v) correct += 1; });
+      const grade = calcChileanGrade(correct, 8);
+      if (answeredEl) answeredEl.textContent = `${answersState.size} / 8`;
+      if (scoreEl) scoreEl.textContent = `${correct} / 8`;
+      if (gradeEl) gradeEl.textContent = grade;
+    }
+
+    evalQuestions.forEach((q, idx) => {
+      const correctOpt = q.getAttribute('data-correct');
+      const hint = q.getAttribute('data-hint') || 'Pista: revisa la sección de Fundamentos técnicos.';
+      const opts = q.querySelectorAll('.eval-opt');
+      const fb = q.querySelector('.eval-fb');
+
+      opts.forEach((opt) => {
+        opt.addEventListener('click', () => {
+          const picked = opt.getAttribute('data-opt');
+          const ok = picked === correctOpt;
+          answersState.set(idx, ok);
+
+          opts.forEach((o) => {
+            o.classList.remove('border-primary', 'bg-surface-container-high', 'text-primary', 'border-error', 'bg-error-container', 'text-on-error-container');
+            if (o === opt) {
+              if (ok) {
+                o.classList.add('border-primary', 'bg-surface-container-high', 'text-primary');
+              } else {
+                o.classList.add('border-error', 'bg-error-container', 'text-on-error-container');
+              }
+            }
+          });
+
+          if (fb) {
+            fb.classList.remove('hidden', 'bg-surface-container-lowest', 'text-primary', 'bg-error-container', 'text-on-error-container');
+            if (ok) {
+              fb.classList.add('bg-surface-container-lowest', 'text-primary');
+              fb.textContent = explanations[idx];
+            } else {
+              fb.classList.add('bg-error-container', 'text-on-error-container');
+              fb.textContent = hint;
+            }
+          }
+          updateEval();
+        });
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        answersState.clear();
+        evalQuestions.forEach((q) => {
+          q.querySelectorAll('.eval-opt').forEach((o) => {
+            o.classList.remove('border-primary', 'bg-surface-container-high', 'text-primary', 'border-error', 'bg-error-container', 'text-on-error-container');
+          });
+          const fb = q.querySelector('.eval-fb');
+          if (fb) {
+            fb.classList.add('hidden');
+            fb.textContent = '';
+          }
+        });
+        updateEval();
+      });
+    }
+
+    // Retos de comandos
+    document.querySelectorAll('.cmd-challenge').forEach((card) => {
+      const answer = card.getAttribute('data-answer');
+      const input = card.querySelector('.cmd-input');
+      const btn = card.querySelector('.cmd-check');
+      const status = card.querySelector('.cmd-status');
+      if (!input || !btn || !status) return;
+
+      btn.addEventListener('click', () => {
+        const val = input.value.trim().toLowerCase();
+        status.classList.remove('text-primary', 'text-error');
+        if (val === answer) {
+          status.classList.add('text-primary');
+          status.textContent = 'Correcto';
+        } else {
+          status.classList.add('text-error');
+          status.textContent = `Esperado: ${answer}`;
+        }
+      });
+    });
+
+    // Agregar fuente a bibliografía/IA
+    const addRefBtn = document.getElementById('add-ref-btn');
+    const newRefInput = document.getElementById('new-ref-input');
+    const aiList = document.getElementById('ai-list');
+
+    if (addRefBtn && newRefInput && aiList) {
+      addRefBtn.addEventListener('click', () => {
+        const val = newRefInput.value.trim();
+        if (!val) return;
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-gutter-sm';
+        li.innerHTML = '<span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">add_circle</span><span></span>';
+        li.querySelector('span:last-child').textContent = val;
+        aiList.appendChild(li);
+        newRefInput.value = '';
+      });
+    }
+  </script>
+
+
+</body></html>
